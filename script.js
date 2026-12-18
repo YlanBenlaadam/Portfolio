@@ -1,88 +1,56 @@
 // ===== Navbar scroll effect =====
 const navbar = document.getElementById('navbar');
-
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
 
 // ===== Mobile menu toggle =====
 const navToggle = document.getElementById('nav-toggle');
 const navLinks = document.getElementById('nav-links');
 
-navToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    navToggle.classList.toggle('active');
-});
+function ouvrirMenu(ouvert) {
+    navToggle.setAttribute('aria-expanded', String(ouvert));
+    navLinks.classList.toggle('active', ouvert);
+}
+
+navToggle.addEventListener('click', () => ouvrirMenu(!navLinks.classList.contains('active')));
 
 // Close menu when clicking a link
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        navToggle.classList.remove('active');
-    });
+navbar.querySelectorAll('a').forEach(lien => {
+    lien.addEventListener('click', () => ouvrirMenu(false));
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+        ouvrirMenu(false);
+        navToggle.focus();
+    }
+});
+document.addEventListener('click', event => {
+    if (!navbar.contains(event.target)) ouvrirMenu(false);
 });
 
 // ===== Active nav link on scroll =====
-const sections = document.querySelectorAll('section[id]');
+const sections = [...document.querySelectorAll('main section[id]')];
+const liens = [...navLinks.querySelectorAll('a')];
 
-window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY + 100;
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
-        const sectionId = section.getAttribute('id');
-        const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
-
-        if (navLink && scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-            navLink.classList.add('active');
-        }
-    });
-});
-
-// ===== Fade-in animation on scroll =====
-const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-// Add fade-in class to elements
-document.querySelectorAll(
-    '.about-grid, .about-languages, .skill-category, .timeline-item, .project-card, .contact-card'
-).forEach(el => {
-    el.classList.add('fade-in');
-    observer.observe(el);
-});
-
-// ===== Language bars animation =====
-const langObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const fills = entry.target.querySelectorAll('.language-fill');
-            fills.forEach(fill => {
-                const level = fill.getAttribute('data-level');
-                fill.style.width = level + '%';
-            });
-            langObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.3 });
-
-const langSection = document.querySelector('.about-languages');
-if (langSection) {
-    langObserver.observe(langSection);
+function actualiserMenu() {
+    let section = sections.filter(item => item.getBoundingClientRect().top <= 110).pop();
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        section = sections[sections.length - 1];
+    }
+    const id = section?.id === 'universite' ? 'projets' : section?.id;
+    liens.forEach(lien => lien.classList.toggle('active', lien.hash === '#' + id));
 }
+
+window.addEventListener('scroll', actualiserMenu, { passive: true });
+actualiserMenu();
+
+// Démonstration locale, sans appel au serveur de Scanizy.
+const bouton = document.getElementById('change');
+const exemple = document.getElementById('example-link');
+let instagram = false;
+bouton.addEventListener('click', () => {
+    instagram = !instagram;
+    exemple.firstChild.textContent = instagram ? 'Instagram ' : 'Prendre rendez-vous ';
+    bouton.textContent = instagram ? 'Rétablir la réservation' : 'Remplacer la réservation par Instagram';
+});

@@ -3,355 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ylan Benlaadam | Portfolio</title>
+    <title>Ylan Benlaadam | Développement web et automatisation</title>
+    <meta name="description" content="Étudiant en BUT Informatique à l’IUT d’Orsay, je développe Scanizy avec Django et j’ai automatisé la conversion de fichiers Excel chez O-Ven avec n8n.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
+    <a class="skip" href="#accueil">Aller au contenu</a>
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    <nav class="navbar" id="navbar" aria-label="Navigation principale">
         <div class="nav-container">
-            <a href="#accueil" class="nav-logo">Y<span>B</span></a>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
+            <a href="#accueil" class="nav-logo" aria-label="Ylan Benlaadam, accueil">Y<span>B</span></a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="nav-links">
-                <li><a href="#accueil">Accueil</a></li>
-                <li><a href="#a-propos">A propos</a></li>
-                <li><a href="#competences">Competences</a></li>
-                <li><a href="#formation">Formation</a></li>
                 <li><a href="#projets">Projets</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#formation">Formation</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
-
-    <!-- Hero Section -->
-    <section class="hero" id="accueil">
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <p class="hero-greeting">Bonjour, je suis</p>
-            <h1 class="hero-name">Ylan Benlaadam</h1>
-            <p class="hero-title">Etudiant en BUT Informatique</p>
-            <p class="hero-description">
-                Rigoureux, curieux et motive, je recherche un stage dans le domaine
-                de l'informatique  du 18 Janvier au 14 Mai 2027.
-            </p>
-            <div class="hero-buttons">
-                <a href="#projets" class="btn btn-primary">Voir mes projets</a>
-                <a href="#contact" class="btn btn-secondary">Me contacter</a>
-            </div>
-            <div class="hero-socials">
-                <a href="mailto:ylan.benlaadam@universite-paris-saclay.fr" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                <a href="tel:0624779770" aria-label="Telephone"><i class="fas fa-phone"></i></a>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- A propos -->
-    <section class="section" id="a-propos">
-        <div class="container">
-            <h2 class="section-title">A propos de moi</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>
-                        Actuellement etudiant en troisieme annee de <strong>BUT Informatique</strong>
-                        a l'IUT d'Orsay (Universite Paris-Saclay), j'ai acquis des competences solides
-                        en developpement web, en programmation orientee objet et en gestion de bases de donnees.
-                    </p>
-                    <p>
-                        Mon sens de l'organisation et mon aisance a l'oral me permettent de m'adapter
-                        rapidement a de nouveaux environnements et de repondre efficacement aux besoins
-                        des utilisateurs. Je sais faire preuve d'autonomie tout en appreciant le travail en equipe.
-                    </p>
-                    <div class="about-details">
-                        <div class="detail-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Le Blanc-Mesnil, France</span>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="accueil">
+            <div class="container intro">
+                <!-- A propos -->
+                <div id="a-propos">
+                    <p class="availability">Stage du 18 janvier au 14 mai 2027</p>
+                    <h1>Ylan Benlaadam</h1>
+                    <p class="role">Développement web et automatisation</p>
+                    <p class="summary">Étudiant en troisième année de BUT Informatique à l’IUT d’Orsay, je développe Scanizy avec Django. Chez O-Ven, j’ai automatisé la conversion de fichiers Excel pour les restaurateurs.</p>
+                    <div class="actions">
+                        <a class="button" href="#projets">Voir mes projets <span aria-hidden="true">↓</span></a>
+                        <a class="button outline" href="CV_Ylan_Benlaadam_2027.pdf" download>Télécharger mon CV <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+                <div class="demo">
+                    <div class="demo-top"><img src="assets/scanizy.webp" alt="Scanizy" width="118" height="28"><small>Démo interactive</small></div>
+                    <div class="demo-body">
+                        <div class="shop">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                                <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+                                <path d="M8 8 21 21M8 16 21 3"/>
+                            </svg>
+                            <div><strong>Barber 93</strong><small>Commerce fictif</small></div>
                         </div>
-                        <div class="detail-item">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>BUT Informatique - 3eme annee</span>
-                        </div>
-                        <div class="detail-item">
-                            <i class="fas fa-search"></i>
-                            <span>Recherche de stage : 18 Janvier - 14 mai 2027</span>
-                        </div>
+                        <div class="sample">Laisser un avis Google <span aria-hidden="true">☆</span></div>
+                        <div class="sample" id="example-link" aria-live="polite">Prendre rendez-vous <span aria-hidden="true">↗</span></div>
                     </div>
-                </div>
-                <div class="about-languages">
-                    <h3>Langues</h3>
-                    <div class="language-item">
-                        <span class="language-name">Francais</span>
-                        <div class="language-bar"><div class="language-fill" data-level="100"></div></div>
-                    </div>
-                    <div class="language-item">
-                        <span class="language-name">Arabe</span>
-                        <div class="language-bar"><div class="language-fill" data-level="90"></div></div>
-                    </div>
-                    <div class="language-item">
-                        <span class="language-name">Anglais</span>
-                        <div class="language-bar"><div class="language-fill" data-level="65"></div></div>
-                    </div>
-                    <div class="language-item">
-                        <span class="language-name">Espagnol</span>
-                        <div class="language-bar"><div class="language-fill" data-level="50"></div></div>
-                    </div>
+                    <button class="switch" type="button" id="change" aria-controls="example-link">Remplacer la réservation par Instagram</button>
+                    <p>Le lien change, la plaque reste la même.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Competences -->
-    <section class="section section-alt" id="competences">
-        <div class="container">
-            <h2 class="section-title">Competences</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-code"></i></div>
-                    <h3>Developpement Web</h3>
-                    <div class="skill-tags">
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">PHP</span>
-                    </div>
+        <!-- Projets -->
+        <section class="section" id="projets">
+            <div class="container split">
+                <div>
+                    <p class="label">Projet entrepreneurial</p>
+                    <h2>Scanizy</h2>
+                    <p class="subtitle">Cofondateur et développeur web<br>Depuis décembre 2026</p>
+                    <a class="text-link" href="https://scan-izy.pages.dev/" target="_blank" rel="noopener noreferrer">Visiter Scanizy <span aria-hidden="true">↗</span></a>
                 </div>
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3>Programmation</h3>
-                    <div class="skill-tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">C++</span>
-                        <span class="tag">C#</span>
-                        <span class="tag">Python</span>
+                <div class="copy">
+                    <h3>Une plaque, des liens qui évoluent</h3>
+                    <p>Quand un barbier change de plateforme de réservation, comment éviter de réimprimer son QR code ? J’ai conçu une adresse permanente pour chaque plaque. Django retrouve le commerce associé et affiche ses liens à jour.</p>
+                    <p>Le même parcours fonctionne par NFC ou par QR code. Le commerçant peut aussi partager directement sa page sur ses réseaux.</p>
+                    <div class="results">
+                        <div><strong>50</strong>QR codes uniques préparés en une commande Django</div>
+                        <div><strong>J-7 et J0</strong>Rappels par e-mail avec contrôle des doublons</div>
                     </div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-database"></i></div>
-                    <h3>Bases de donnees</h3>
-                    <div class="skill-tags">
-                        <span class="tag">SQL</span>
-                        <span class="tag">SQL Developer</span>
-                        <span class="tag">CSV</span>
-                        <span class="tag">SPARQL</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-icon"><i class="fas fa-tools"></i></div>
-                    <h3>Outils</h3>
-                    <div class="skill-tags">
-                        <span class="tag">Git</span>
-                        <span class="tag">VS Code</span>
-                        <span class="tag">Linux</span>
-                        <span class="tag">Word / Excel</span>
-                    </div>
+                    <details>
+                        <summary>Comment fonctionne un scan ?</summary>
+                        <p>La plaque pointe vers <code>/p/&lt;code&gt;/</code>. Django retrouve la plaque en base puis redirige vers <code>/c/&lt;slug&gt;/</code> si un commerce lui est attribué. La vue vérifie que le service est actif avant d’afficher les liens.</p>
+                        <p>J’ai déployé Django sur PythonAnywhere. Cloudflare Pages sert les fichiers statiques et relaie les routes publiques. Un Worker planifié déclenche le traitement des rappels via une route protégée.</p>
+                        <p>La suite de tests du projet vérifie notamment le comportement d’une plaque inactive, les dates d’expiration et l’absence de double envoi.</p>
+                    </details>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Formation -->
-    <!-- Formation -->
-<section class="section" id="formation">
-    <div class="container">
-        <h2 class="section-title">Formation</h2>
-
-        <div class="timeline">
-
-            <!-- 3e année -->
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">2026 - 2027</span>
-                    <h3>
-                        BUT Informatique - 3eme annee
-                        <span class="badge">En cours</span>
-                    </h3>
-                    <h4>IUT d'Orsay - Universite Paris-Saclay</h4>
-                    <p>
-                        Programmation orientee objet, administration reseau,
-                        gestion de bases de donnees (SQL), developpement web,
-                        mathematiques et gestion de projet.
-                    </p>
+        </section>
+        <section class="section pale" id="experience">
+            <div class="container split">
+                <div>
+                    <p class="label">Expérience professionnelle</p>
+                    <h2>O-Ven</h2>
+                    <p class="subtitle">Stage en développement<br>Avril à juillet 2026</p>
+                </div>
+                <div class="copy">
+                    <h3>Convertir les fichiers Excel de restaurateurs</h3>
+                    <p>Les restaurateurs n’utilisent pas tous les mêmes noms de colonnes pour leurs recettes. J’ai construit un workflow n8n qui transforme leurs exports en fichiers compatibles avec le modèle d’import d’O-Ven.</p>
+                    <div class="mapping">
+                        <small>Exemple simplifié de correspondance</small>
+                        <div><code>Nom du plat</code><span aria-hidden="true">→</span><code>Recette</code></div>
+                        <div><code>Qté</code><span aria-hidden="true">→</span><code>Quantité</code></div>
+                    </div>
+                    <details>
+                        <summary>Du formulaire à l’envoi par e-mail</summary>
+                        <p>J’ai écrit les étapes JavaScript qui nettoient les données et regroupent les ingrédients par recette. L’API Claude propose les correspondances entre les colonnes du fichier source et celles du modèle cible.</p>
+                        <p>À partir de la réponse JSON, le workflow produit le classeur Excel et l’envoie par e-mail. J’ai testé le parcours complet avec un fichier de recettes fictives, sans intervention manuelle entre le dépôt et la réception.</p>
+                    </details>
                 </div>
             </div>
-
-            <!-- 2e année -->
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">2025 - 2026</span>
-                    <h3>BUT Informatique - 2eme annee</h3>
-                    <h4>IUT d'Orsay - Universite Paris-Saclay</h4>
-                    <p>
-                        Programmation orientee objet, administration reseau,
-                        gestion de bases de donnees (SQL), developpement web,
-                        mathematiques, gestion de projet et marketing digital.
-                    </p>
+        </section>
+        <section class="section" id="universite">
+            <div class="container split">
+                <div><p class="label">IUT d’Orsay</p><h2>Projets universitaires</h2></div>
+                <div class="copy projects">
+                    <details open><summary>Base de données de jeux vidéo</summary><p>J’ai importé un catalogue CSV et développé des fonctions et procédures stockées pour effectuer des recherches multicritères avec SQL Developer.</p></details>
+                    <details><summary>Jeu de plateau en C++</summary><p>J’ai modélisé les personnages et les éléments du décor avec des classes, puis programmé les déplacements, les ennemis et la génération aléatoire d’objets.</p></details>
+                    <details><summary>Réseaux virtuels sous Linux</summary><p>Avec Marionnet, j’ai configuré des machines et des routeurs virtuels, défini des routes entre plusieurs réseaux et administré les machines en SSH.</p></details>
+                    <details><summary>Tableaux de bord en PHP et Java</summary><p>J’ai travaillé sur une interface de connexion qui affiche un tableau de bord différent selon le profil de l’utilisateur, étudiant ou enseignant.</p></details>
+                    <details><summary>Site web responsive</summary><p>J’ai conçu la navigation entre plusieurs pages et intégré un formulaire de connexion en HTML, CSS et JavaScript.</p></details>
                 </div>
             </div>
+        </section>
 
-            <!-- Baccalauréat -->
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">2023 - 2024</span>
-                    <h3>Baccalaureat</h3>
-                    <h4>Mention Assez Bien</h4>
-                    <p>
-                        Specialites : Mathematiques, Physique-Chimie,
-                        Sciences de l'ingenieur.
-                    </p>
+        <!-- Competences -->
+        <section class="section pale" id="competences">
+            <div class="container split">
+                <div><p class="label">Pratique technique</p><h2>Compétences</h2></div>
+                <dl>
+                    <dt>Web</dt><dd>Python, Django, JavaScript, PHP, HTML, CSS</dd>
+                    <dt>Automatisation</dt><dd>n8n, API HTTP, JSON, Excel</dd>
+                    <dt>Données</dt><dd>SQL, SQLite, SQL Developer, CSV, SPARQL</dd>
+                    <dt>Programmation objet</dt><dd>Java, C++, C#</dd>
+                    <dt>Déploiement</dt><dd>Git, GitHub, Linux, SSH, PythonAnywhere, Cloudflare Pages et Workers</dd>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Formation -->
+        <section class="section" id="formation">
+            <div class="container split">
+                <div><p class="label">Université Paris-Saclay</p><h2>Formation</h2><p class="subtitle">IUT d’Orsay</p></div>
+                <!-- Formation -->
+                <div class="timeline">
+                    <!-- 3e année -->
+                    <article><small>2026 – 2027 · En cours</small><h3>BUT Informatique, 3e année</h3><p>Développement web avancé, déploiement d’applications et gestion de projet.</p></article>
+                    <!-- 2e année -->
+                    <article><small>2025 – 2026</small><h3>BUT Informatique, 2e année</h3><p>Programmation orientée objet, bases de données, réseaux et stage chez O-Ven.</p></article>
+                    <!-- Baccalauréat -->
+                    <article><small>2024</small><h3>Baccalauréat général</h3><p>Mathématiques et physique-chimie, mention assez bien.</p></article>
                 </div>
             </div>
-
-        </div>
-    </div>
-</section>
-
-    <!-- Projets -->
-    <section class="section section-alt" id="projets">
-        <div class="container">
-            <h2 class="section-title">Mes Projets</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fas fa-globe"></i></div>
-                        <div class="project-links">
-                            <span class="project-tech-badge">Web</span>
-                        </div>
-                    </div>
-                    <h3>Site Web Dynamique</h3>
-                    <p>
-                        Developpement d'un site web responsive avec JavaScript et CSS.
-                        Gestion de nombreuses pages, navigation efficace et formulaire de connexion.
-                    </p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fas fa-database"></i></div>
-                        <div class="project-links">
-                            <span class="project-tech-badge">BDD</span>
-                        </div>
-                    </div>
-                    <h3>Base de Donnees Jeux Video</h3>
-                    <p>
-                        Conception et gestion d'une base de donnees avec recherches multicriteres.
-                        Création de trigger,function,procédure pour faciliter la gestion,
-                        et importation de donnees via fichier CSV.
-                    </p>
-                    <div class="project-tags">
-                        <span>SQL</span>
-                        <span>SQL Developer</span>
-                        <span>CSV</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fas fa-gamepad"></i></div>
-                        <div class="project-links">
-                            <span class="project-tech-badge">Jeu</span>
-                        </div>
-                    </div>
-                    <h3>Jeu Video en C++</h3>
-                    <p>
-                        Jeu sur plateau avec deplacement de personnage, generation aleatoire d'objets
-                        et gestion des ennemis. Classes propres au jeu pour gerer personnages et decoration.
-                    </p>
-                    <div class="project-tags">
-                        <span>C++</span>
-                        <span>POO</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fas fa-network-wired"></i></div>
-                        <div class="project-links">
-                            <span class="project-tech-badge">Reseau</span>
-                        </div>
-                    </div>
-                    <h3>Projet Reseaux - Marionnet</h3>
-                    <p>
-                        Configuration de machines virtuelles et routeurs, administration via SSH
-                        et mise en place de routes pour la communication entre differents reseaux.
-                    </p>
-                    <div class="project-tags">
-                        <span>Linux</span>
-                        <span>SSH</span>
-                        <span>Marionnet</span>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon"><i class="fas fa-network-wired"></i></div>
-                        <div class="project-links">
-                            <span class="project-tech-badge">PHPJAVA</span>
-                        </div>
-                    </div>
-                    <h3>Projet PHP - JAVA </h3>
-                    <p>
-                        Configuration d'une interface web, simulant des connexion de professeur et d'etudiant.
-                        En fonction de l'Id et du mot de passe entrée un tableau de bord apparait, et grace a l'API
-                    </p>
-                    <div class="project-tags">
-                        <span>Linux</span>
-                        <span>SSH</span>
-                        <span>Marionnet</span>
-                    </div>
+        </section>
+        <!-- Contact -->
+        <section class="section" id="contact">
+            <div class="container split">
+                <div><p class="label">Le Blanc-Mesnil · Île-de-France</p><h2>Contact</h2></div>
+                <div class="copy">
+                    <h3>Un stage dans votre équipe ?</h3>
+                    <p>Je suis disponible du 18 janvier au 14 mai 2027 pour un stage en développement web ou en automatisation.</p>
+                    <a href="mailto:ylan.benlaadam@universite-paris-saclay.fr">ylan.benlaadam@<wbr>universite-paris-saclay.fr</a>
+                    <a href="tel:+33624779770">06 24 77 97 70</a>
+                    <p class="languages">Langues · Français, anglais, espagnol et arabe</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section" id="contact">
-        <div class="container">
-            <h2 class="section-title">Contact</h2>
-            <p class="section-subtitle">
-                Je me tiens a votre disposition pour toute information complementaire
-                et serais ravi de pouvoir vous rencontrer lors d'un entretien.
-            </p>
-            <div class="contact-grid">
-                <a href="mailto:ylan.benlaadam@universite-paris-saclay.fr" class="contact-card">
-                    <i class="fas fa-envelope"></i>
-                    <h3>Email</h3>
-                    <p>ylan.benlaadam@universite-paris-saclay.fr</p>
-                </a>
-                <a href="tel:0624779770" class="contact-card">
-                    <i class="fas fa-phone"></i>
-                    <h3>Telephone</h3>
-                    <p>06 24 77 97 70</p>
-                </a>
-                <div class="contact-card">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <h3>Adresse</h3>
-                    <p>51 rue de Rouen, Le Blanc-Mesnil</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
+        </section>
+    </main>
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2027 Ylan Benlaadam. Tous droits reserves.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+    <footer><div class="container">© Ylan Benlaadam <a href="#accueil">Retour en haut ↑</a></div></footer>
 </body>
 </html>
